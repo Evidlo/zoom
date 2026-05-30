@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zoomer Soundboard</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        h1 {
+            color: #fff;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 2em;
+            text-shadow: 0 0 20px rgba(255,255,255,0.3);
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 12px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .btn {
+            background: linear-gradient(145deg, #e94560, #0f3460);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            padding: 20px 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(233, 69, 96, 0.3);
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(233, 69, 96, 0.5);
+        }
+        .btn:active, .btn.playing {
+            transform: scale(0.95);
+            background: linear-gradient(145deg, #ff6b6b, #4ecdc4);
+        }
+        @media (max-width: 480px) {
+            .grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+            .btn { padding: 15px 8px; font-size: 12px; }
+            h1 { font-size: 1.5em; }
+        }
+    </style>
+</head>
+<body>
+    <h1>🔊 Zoomer Soundboard</h1>
+    <div class="grid" id="soundboard"></div>
+
+    <script>
+        const sounds = [
+            { name: 'Bruh', file: 'bruh.mp3' },
+            { name: 'Oof', file: 'oof.mp3' },
+            { name: 'Vine Boom', file: 'vine_boom.mp3' },
+            { name: 'JonTron What', file: 'jontron_what.mp3' },
+            { name: 'Airhorn', file: 'airhorn.mp3' },
+            { name: 'Emotional Damage', file: 'emotional_damage.mp3' },
+            { name: 'Sus', file: 'sus.mp3' },
+            { name: 'Bonk', file: 'bonk.mp3' },
+            { name: 'Metal Pipe', file: 'metal_pipe.mp3' },
+            { name: 'Yeet', file: 'yeet.mp3' },
+            { name: 'Nope', file: 'nope.mp3' },
+            { name: 'FBI Open Up', file: 'fbi_open_up.mp3' },
+            { name: 'Oh No', file: 'oh_no.mp3' },
+            { name: 'Run', file: 'run.mp3' },
+            { name: 'Windows XP', file: 'windows_xp.mp3' },
+            { name: 'Wow', file: 'wow.mp3' },
+            { name: 'Sad Violin', file: 'sad_violin.mp3' },
+            { name: 'Anime Wow', file: 'anime_wow.mp3' },
+            { name: 'To Be Continued', file: 'to_be_continued.mp3' },
+            { name: 'Hello Darkness', file: 'hello_darkness.mp3' },
+            { name: 'Taco Bell', file: 'taco_bell.mp3' },
+            { name: 'What The Dog', file: 'what_the_dog.mp3' },
+            { name: 'Crickets', file: 'crickets.mp3' },
+            { name: 'Dun Dun Dun', file: 'dun_dun_dun.mp3' },
+            { name: 'Deal With It', file: 'deal_with_it.mp3' },
+            { name: 'Why Running', file: 'why_are_you_running.mp3' },
+            { name: 'Ding', file: 'ding.mp3' },
+            { name: 'Recording', file: 'recording.mp3' }
+        ];
+
+        const grid = document.getElementById('soundboard');
+        const audioCache = {};
+
+        sounds.forEach(s => {
+            const btn = document.createElement('button');
+            btn.className = 'btn';
+            btn.textContent = s.name;
+            btn.onclick = () => playSound(s.file, btn);
+            grid.appendChild(btn);
+            audioCache[s.file] = new Audio('sounds/' + s.file);
+        });
+
+        function playSound(file, btn) {
+            const audio = audioCache[file];
+            audio.currentTime = 0;
+            audio.play();
+            btn.classList.add('playing');
+            audio.onended = () => btn.classList.remove('playing');
+        }
+    </script>
+</body>
+</html>
